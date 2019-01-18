@@ -2,7 +2,7 @@
 
 ## Prerequirements
 
-* Python 3.7.2 (amd64)
+* Python 3.7.2 (amd64), 3.6.8 (amd64).
 * Visual Studio Community (C++, CMake, Git for Windows)
 
 ## Prepare static library for MariaDB Connector/C 3.0.8
@@ -105,4 +105,42 @@ c:\mariadb-connector\build>cmake -DCMAKE_INSTALL_PREFIX=c:\mariadb-connector -DC
 -- Installing: c:\mariadb-connector/include/mariadb/mysql/plugin_auth.h
 -- Installing: c:\mariadb-connector/include/mariadb/mariadb/ma_io.h
 -- Installing: c:\mariadb-connector/lib/mariadb/mariadbclient.lib
+```
+
+## Build and release binary wheel
+
+* check out mysqlclient-python source.
+
+* edit `site.cfg`:
+
+```
+diff --git a/site.cfg b/site.cfg
+index 6b4596a..bff70d0 100644
+--- a/site.cfg
++++ b/site.cfg
+@@ -1,6 +1,6 @@
+ [options]
+ # static: link against a static library
+-static = False
++static = True
+
+ # The path to mysql_config.
+ # Only use this if mysql_config is not on your PATH, or you have some weird
+@@ -9,4 +9,4 @@ static = False
+
+ # http://stackoverflow.com/questions/1972259/mysql-python-install-problem-using-virtualenv-windows-pip
+ # Windows connector libs for MySQL. You need a 32-bit connector for your 32-bit Python build.
+-connector = C:\Program Files (x86)\MySQL\MySQL Connector C 6.1
++connector = C:\mariadb-connector
+```
+
+```
+> py -3.7 -m pip install -U pip
+> py -3.7 -m pip install -U setuptools wheel twine
+> py -3.7 setup.py bdist_wheel
+> py -3.6 -m pip install -U pip
+> py -3.6 -m pip install -U setuptools wheel
+> py -3.6 setup.py bdist_wheel
+> cd dist
+> py -3.7 -m twine upload *.whl
 ```
